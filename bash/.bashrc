@@ -143,3 +143,16 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
 # /etc/profile sets 022, removing write perms to group + others.
 # Set a more restrictive umask: i.e. no exec perms for others:
 #umask 027
+
+# AICT shell functions (auto-installed by aict.sh)
+unalias aict 2>/dev/null
+unalias aimt 2>/dev/null
+aict() {
+	local script
+	script="$(cat ~/.config/aict/script_path 2>/dev/null)" || {
+		echo "Error: aict not configured. Run aict.sh first." >&2
+		return 1
+	}
+	"$script" "$@"
+}
+aimt() { aict --image aimt "$@"; }
